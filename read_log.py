@@ -1,6 +1,12 @@
 # read_log.py
+# 使い方: python read_log.py [タイプウェルのログがあるフォルダ]
+import os
+import sys
+
+LOG_DIR = sys.argv[1] if len(sys.argv) > 1 else "."
+
 for fname in ["DtldKHJY.log", "Past.Log", "PoorKHJY.log", "BptnKHJY.log"]:
-    path = f"C:\\Users\\user\\Desktop\\{fname}"
+    path = os.path.join(LOG_DIR, fname)
     try:
         with open(path, encoding="cp932", errors="ignore") as f:
             content = f.read()
